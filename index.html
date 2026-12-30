@@ -7,31 +7,39 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#141414}.m{color:#c0c4ca}
 h1{font-size:25px;line-height:1.2}h2{font-size:23px;line-height:1.2;margin:16px 0 6px}h3{font-size:17px;margin-top:22px}
 input{width:100%;margin:14px 0 8px;padding:13px 14px;border-radius:12px;border:1px solid #333;background:#141414}input::placeholder{color:#aab0b8}
-.it{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid #222}.it img{width:120px;border-radius:9px;flex:none}.it b{display:block;line-height:1.25}.it span{font-size:14px;color:#b7bcc3}.it i{margin-left:auto;color:#aab0b8;font-style:normal;font-size:22px}
+.it{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid #222}.it img{width:84px;aspect-ratio:1;border-radius:9px;flex:none}.it b{display:block;line-height:1.25}.it span{font-size:14px;color:#b7bcc3}.it i{margin-left:auto;color:#aab0b8;font-style:normal;font-size:22px}
 .big{display:block;width:100%;margin-top:18px;padding:17px;border-radius:14px;background:#fff;color:#000;font-size:18px;font-weight:700;text-align:center}
 .ln{display:block;width:100%;padding:14px;text-align:center;color:#dfe2e6;text-decoration:underline;text-underline-offset:3px}
-.br{font-size:13px;font-weight:700;color:#a6a6a6;margin-bottom:6px}.cv{border-radius:14px}ol{padding-left:22px;margin-top:8px}li{margin:7px 0}.bk{color:#dfe2e6;padding:4px 12px 14px 0}
+.br{display:flex;align-items:center;gap:10px;width:100%;font-size:17px;font-weight:800;margin-bottom:20px}.br svg{height:30px}
+.mk path{fill:#fff}.ft{margin-top:34px;padding-top:22px;border-top:1px solid #222;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;color:#a6a6a6;font-size:14px;text-align:center}.ft svg{height:44px}.ft b{color:#fff;font-size:17px}
+#sp{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .25s}#sp svg{height:150px}#sp b{font-size:30px;font-weight:800;letter-spacing:-.5px;opacity:0;animation:on .2s .85s forwards}
+#sp path{fill:#2b2b2b;animation:hit .12s forwards}#sp path:nth-child(1){animation-delay:.15s}#sp path:nth-child(2){animation-delay:.32s}#sp path:nth-child(3){animation-delay:.49s}#sp path:nth-child(4){animation-delay:.66s}@keyframes hit{to{fill:#fff}}@keyframes on{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#sp path{animation:none;fill:#fff}#sp b{animation:none;opacity:1}}
+.cv{border-radius:14px}ol{padding-left:22px;margin-top:8px}li{margin:7px 0}.bk{color:#dfe2e6;padding:4px 12px 14px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,Menlo,monospace;background:#141414;padding:12px;border-radius:12px;margin-top:14px;max-height:130px;overflow:auto}
 </style></head><body><main id="app"></main><script src="config.js"></script><script src="data.js?v=3b28e320"></script><script>
 const V=window.VIDEOS,$=document.querySelector('#app'),tg=window.Telegram?.WebApp,inTg=!!tg?.initData;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),P=new URLSearchParams(location.search),start=P.get('v')||P.get('tgWebAppStartParam')||tg?.initDataUnsafe?.start_param;
 const STEPS=['Скачай файл','Перетащи его в Claude Code','Напиши: «установи этот скилл»'];
 let joined=false,cur=null,y=0,q='';try{joined=localStorage.joined==='true'}catch{}
-const pic=(v,s,c='')=>`<img class="${c}" alt="" src="https://i.ytimg.com/vi/${v.id}/${s}.jpg">`;
-function list(){const f=q.trim().toLowerCase();document.querySelector('#l').innerHTML=V.filter(v=>String(v.code)===f||(v.material.title+' '+v.material.desc).toLowerCase().includes(f)).map(v=>`<button class="it" data-v="${v.code}">${pic(v,'mqdefault')}<div><b>${esc(v.material.title)}</b><span>${esc(v.material.kind)}</span></div><i>›</i></button>`).join('')||'<p class="m">Ничего не нашлось. Попробуй другое слово.</p>'}
-function home(){cur=null;tg?.BackButton?.hide();$.innerHTML=`<p class="br">CHEAT CODE | ИИ</p><h1>Бесплатные материалы</h1><input id="q" type="search" placeholder="Найти" aria-label="Найти материал" value="${esc(q)}"><div id="l"></div>`;list()}
+const pic=(v,s,c='')=>`<img class="${c}" alt="" src="covers/${c?'':'t'}${v.code}.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/${s}.jpg'">`;
+const MK='<svg class="mk" viewBox="110 110 420 420" aria-hidden="true">'+[[222,214,0],[418,214,0],[222,426,180],[418,426,180]].map(a=>`<path transform="translate(${a[0]} ${a[1]}) rotate(${a[2]})" d="M0-78 82 8H34V78H-34V8H-82Z"/>`).join('')+'</svg>',NAME='CHEAT CODE | ИИ';
+const FT=`<button class="ft" data-ch>${MK}<b>${NAME}</b>Открыть канал в Telegram</button>`;
+{const s=document.createElement('div');s.id='sp';s.innerHTML=MK+`<b>${NAME}</b>`;document.body.append(s);const off=()=>{s.style.opacity=0;setTimeout(()=>s.remove(),250)};s.onclick=off;setTimeout(off,1500)}
+function list(){const f=q.trim().toLowerCase();document.querySelector('#l').innerHTML=V.filter(v=>String(v.code)===f||(v.material.title+' '+v.material.desc).toLowerCase().includes(f)).map(v=>`<button class="it" data-v="${v.code}">${pic(v,'mqdefault')}<div><b>${esc(v.material.title)}</b><span>Чит-код ${v.code} · ${esc(v.material.kind)}</span></div><i>›</i></button>`).join('')||'<p class="m">Ничего не нашлось. Попробуй другое слово.</p>'}
+function home(){cur=null;tg?.BackButton?.hide();$.innerHTML=`<div class="br">${MK}${NAME}</div><h1>Бесплатные материалы</h1><input id="q" type="search" placeholder="Название или номер чит-кода" aria-label="Найти материал" value="${esc(q)}"><div id="l"></div>${FT}`;list()}
 function show(c){const v=V.find(x=>x.code===+c);if(!v)return home();cur=v;tg?.BackButton?.show();const m=v.material;
- $.innerHTML=`<button class="bk" data-back>← Все материалы</button>${pic(v,'hqdefault','cv')}<h2>${esc(m.title)}</h2><p class="m">${esc(m.desc)}</p>`+
+ $.innerHTML=`<button class="bk" data-back>← Все материалы</button>${pic(v,'hqdefault','cv')}<p class="m" style="margin-top:16px;font-weight:700">Чит-код ${v.code}</p><h2 style="margin-top:2px">${esc(m.title)}</h2><p class="m">${esc(m.desc)}</p>`+
  (joined?`${m.text?`<pre tabindex="0">${esc(m.text)}</pre>`:''}<button class="big" data-get>${m.text?'Скопировать промт':'Скачать файл'}</button>`:`<button class="big" data-sub>Подписаться и забрать</button><button class="ln" data-have>Я уже подписан</button>`)+
- `<h3>Что делать дальше</h3><ol>${(m.steps||STEPS).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${m.need?`<p class="m">${esc(m.need)}</p>`:''}<button class="ln" data-yt>Смотреть ролик на YouTube</button>`}
+ `<h3>Что делать дальше</h3><ol>${(m.steps||STEPS).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${m.need?`<p class="m">${esc(m.need)}</p>`:''}<button class="ln" data-yt>Смотреть ролик на YouTube</button>${FT}`}
 const open_=u=>inTg?(u.startsWith('https://t.me/')?tg.openTelegramLink(u):tg.openLink(u)):window.open(u,'_blank','noopener');
-async function copy(b){const p=document.querySelector('pre');try{await navigator.clipboard.writeText(cur.material.text);b.textContent='Скопировано ✓'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Скопировано ✓':'Выделил текст, скопируй его'}}
+async function copy(b){const p=document.querySelector('pre');try{await navigator.clipboard.writeText(cur.material.text);b.textContent='Чит-код скопирован ✓'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Чит-код скопирован ✓':'Выделил текст, скопируй его'}}
 function load(b){const f=cur.material.file,u=new URL('files/'+f,location.origin+location.pathname).href;
- if(inTg&&tg.isVersionAtLeast('8.0')&&tg.downloadFile)try{return tg.downloadFile({url:u,file_name:f},ok=>{if(ok)b.textContent='Файл скачивается ✓'})}catch{}
- if(inTg)open_(u);else{const a=document.createElement('a');a.href=u;a.download=f;a.click()}b.textContent='Файл скачивается ✓'}
+ if(inTg&&tg.isVersionAtLeast('8.0')&&tg.downloadFile)try{return tg.downloadFile({url:u,file_name:f},ok=>{if(ok)b.textContent='Чит-код принят, файл скачивается ✓'})}catch{}
+ if(inTg)open_(u);else{const a=document.createElement('a');a.href=u;a.download=f;a.click()}b.textContent='Чит-код принят, файл скачивается ✓'}
 function back(){home();scrollTo(0,y)}tg?.BackButton?.onClick(back);
 document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.v){y=scrollY;show(d.v);scrollTo(0,0)}else if('back'in d)back();else if('get'in d)cur.material.text?copy(b):load(b);else if('yt'in d)open_('https://www.youtube.com/watch?v='+cur.id);
+ if(d.v){y=scrollY;show(d.v);scrollTo(0,0)}else if('back'in d)back();else if('get'in d)cur.material.text?copy(b):load(b);else if('ch'in d)open_(window.HUB.channel);else if('yt'in d)open_('https://www.youtube.com/watch?v='+cur.id);
  else if('sub'in d||'have'in d){joined=true;try{localStorage.joined='true'}catch{}show(cur.code);/* запомнить ДО перехода: канал закрывает приложение */if('sub'in d)open_(window.HUB.channel)}};
 document.oninput=e=>{if(e.target.id==='q'){q=e.target.value;list()}};
 tg?.ready();tg?.expand();try{tg?.setHeaderColor('#000000');tg?.setBackgroundColor('#000000')}catch{}
