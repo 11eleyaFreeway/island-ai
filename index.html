@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Материалы к роликам</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0f0f0f;--card:#1b1b1b;--line:#303030;--tx:#f5f5f5;--mut:#b0b0b0;--ac:#ff7a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,Roboto,sans-serif}
+#app{max-width:480px;margin:auto;padding:16px 16px 40px;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px}h1{font-size:24px;line-height:1.2;margin:0;flex:1}h2{font-size:18px;margin:26px 0 10px}
+.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.ic.on{color:var(--ac)}.ic.on.f svg{fill:currentColor}
+input{width:100%;height:48px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:12px}
+.sh{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 6px;scroll-padding:16px;scrollbar-width:none}.sh::-webkit-scrollbar{display:none}
+.c{flex:none;width:250px;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left}.grid .c{width:100%;margin-bottom:18px}
+.c img,.hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:var(--card)}.c b{display:block;margin-top:8px;font-weight:600}.m{color:var(--mut);font-size:14px;margin-top:4px}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;border:0;background:var(--ac);color:#111;font-weight:700;text-decoration:none;margin-top:12px}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--line);font-weight:600}
+.back{background:none;border:0;padding:10px 0;color:var(--ac)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--card);border-radius:12px;padding:14px;max-height:360px;overflow:auto;cursor:pointer;margin:8px 0 0}pre.ok{outline:2px solid var(--ac)}
+</style></head><body><main id="app"></main><script src="config.js"></script><script src="data.js"></script><script>
+const V=window.VIDEOS,M=V.filter(v=>v.material),$=document.querySelector('#app'),tg=window.Telegram?.WebApp;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=new URLSearchParams(location.search),start=P.get('v')||P.get('tgWebAppStartParam')||tg?.initDataUnsafe?.start_param;
+const lang=P.get('lang')||tg?.initDataUnsafe?.user?.language_code||navigator.language,ru=/^(ru|uk|be|kk)/.test(lang);document.documentElement.lang=ru?'ru':'en';
+const L=ru?{h:'Материалы к роликам',q:'Название или код ролика',none:'Ничего не нашлось. Попробуй другое слово.',back:'← Все материалы',from:'Материал из ролика',sub:'Подписаться на канал',done:'Я подписался, забрать',need:'Бесплатно для подписчиков канала',get:'Забрать бесплатно',copy:'Нажми на текст, чтобы скопировать',copied:'Скопировано',nocopy:'Не вышло скопировать, выдели текст вручную',no:'К этому ролику материала нет. Посмотри другие:',more:'Ещё материалы',yt:'Смотреть ролик',saved:'Избранное',empty:'Пусто. Открой материал и нажми на звёздочку.',find:'Поиск',star:'В избранное'}
+:{h:'Free video resources',q:'Video title or code',none:'Nothing found. Try another word.',back:'← All resources',from:'From the video',sub:'Join the channel',done:'I joined, get it',need:'Free for channel members',get:'Get it free',copy:'Tap the text to copy',copied:'Copied',nocopy:'Copy failed, select the text by hand',no:'This video has no resource. Try these:',more:'More resources',yt:'Watch the video',saved:'Favorites',empty:'Empty. Open a resource and tap the star.',find:'Search',star:'Add to favorites'};
+const EN={'Животные и природа':'Animals and nature','Истории и мир':'Stories','GTA и игры':'GTA and games','3D и анимация':'3D and animation','Монтаж и стили':'Editing styles','Инструменты ИИ':'AI tools','Разное':'Other'},tn=t=>ru?t:EN[t]||t,mt=m=>ru?m.title:m.title_en||m.title;
+const get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch{return d}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
+let saved=get('saved',[]),joined=get('joined',false),went=false,cur=null,mode='home',y=0;
+const S='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>',F='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.400 6.400 20.400l1.100-6.300L3 9.700l6.200-.9z"/></svg>';
+const card=v=>`<button class="c" data-v="${v.code}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${esc(v.material?mt(v.material):v.title)}</b>${v.material?`<div class="m">${esc(v.title)}</div>`:''}</button>`;
+const shelves=()=>[...new Set(M.map(v=>v.topic))].map(t=>`<h2>${tn(t)}</h2><div class="sh">${M.filter(v=>v.topic===t).map(card).join('')}</div>`).join('');
+const grid=(a,no)=>`<div class="grid" style="margin-top:16px">${a.slice(0,30).map(card).join('')||`<p class="m">${no}</p>`}</div>`;
+function home(){cur=null;tg?.BackButton?.hide();
+ $.innerHTML=`<header><h1>${mode==='saved'?L.saved:L.h}</h1><button class="ic ${mode==='find'?'on':''}" data-m="find" aria-label="${L.find}">${S}</button><button class="ic ${mode==='saved'?'on f':''}" data-m="saved" aria-label="${L.saved}">${F}</button></header>${mode==='find'?`<input id="q" type="search" placeholder="${L.q}" aria-label="${L.q}">`:''}<div id="l">${mode==='saved'?grid(V.filter(v=>saved.includes(v.code)),L.empty):shelves()}</div>`;
+ document.querySelector('#q')?.focus()}
+function show(c){const v=V.find(x=>x.code===+c);if(!v)return home();cur=v;tg?.BackButton?.show();const m=v.material,o=M.filter(x=>x!==v).sort((a,b)=>(b.topic===v.topic)-(a.topic===v.topic)).slice(0,3),open=joined||!window.HUB.channel;
+ $.innerHTML=`<button class="back" data-back>${L.back}</button><img class="hero" alt="" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg"><header style="margin-top:16px"><h1>${esc(m?mt(m):v.title)}</h1>${m?`<button class="ic ${saved.includes(v.code)?'on f':''}" data-save aria-label="${L.star}">${F}</button>`:''}</header>${m?`<div class="m">${L.from}: ${esc(v.title)}</div>`:''}
+ ${!m?`<p class="m">${L.no}</p>`:!open?`<button class="btn" data-sub>${went?L.done:L.sub}</button><div class="m" style="text-align:center">${L.need}</div>`:m.text?`<div class="m">${L.copy}</div><pre data-copy tabindex="0">${esc(m.text)}</pre>`:`<a class="btn" data-link target="_blank" rel="noopener" href="${esc(m.url)}">${L.get}</a>`}
+ ${m?`<h2>${L.more}</h2>`:''}<div class="sh" ${m?'':'style="margin-top:12px"'}>${o.map(card).join('')}</div><a class="btn s" data-link target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">${L.yt}</a>`}
+function go(u){if(tg?.initData&&u.startsWith('https://t.me/'))tg.openTelegramLink(u);else if(tg?.initData)tg.openLink(u);else window.open(u,'_blank','noopener')}
+function back(){home();scrollTo(0,y)}tg?.BackButton?.onClick(back);
+document.onclick=e=>{const t=e.target,c=t.closest('[data-copy]'),a=t.closest('[data-link]'),b=t.closest('button');
+ if(c&&!String(getSelection())){const n=c.previousElementSibling;return navigator.clipboard.writeText(c.textContent).then(()=>{n.textContent=L.copied;c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),900)},()=>{n.textContent=L.nocopy})}
+ if(a){e.preventDefault();return go(a.href)}if(!b)return;const d=b.dataset;
+ if(d.v){if(!cur)y=scrollY;show(d.v);scrollTo(0,0)}else if('back'in d)back();else if(d.m){mode=mode===d.m?'home':d.m;home()}
+ else if('sub'in d){if(went){joined=true;put('joined',true)}else{went=true;go(window.HUB.channel)}show(cur.code)}
+ else if('save'in d){const k=cur.code;saved=saved.includes(k)?saved.filter(x=>x!==k):[...saved,k];put('saved',saved);b.classList.toggle('on');b.classList.toggle('f')}};
+document.oninput=e=>{if(e.target.id!=='q')return;const q=e.target.value.trim().toLowerCase();document.querySelector('#l').innerHTML=q?grid(V.filter(v=>String(v.code)===q||(v.title+' '+(v.material?v.material.title+' '+(v.material.title_en||''):'')).toLowerCase().includes(q)).sort((a,b)=>!!b.material-!!a.material),L.none):shelves()};
+tg?.ready();tg?.expand();start?show(start):home();
+</script></body></html>
